@@ -245,6 +245,7 @@ class TestPosTabby(TransactionCase):
         self.create()
         self.assertEqual(self.pm.tabby_cancel_session(self.data()), {'cancelled': True})
         self.assertEqual(self.attempt().state, 'cancelled')
+        self.assertEqual(self.attempt().tabby_status, 'EXPIRED')
         self.assertEqual(self.pm.tabby_payment_status(self.data())['outcome'], 'failed')
 
     # -- Settle --------------------------------------------------------------

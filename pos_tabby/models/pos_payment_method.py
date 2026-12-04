@@ -341,7 +341,9 @@ class PosPaymentMethod(models.Model):
         api = attempt.api_method_id._tabby_api(attempt.currency_id.name)
         try:
             api.cancel_session(attempt.session_id)
-            attempt.write({'state': 'cancelled'})
+            # A confirmed cancel expires the Tabby payment; store that, so the
+            # record does not keep the CREATED it was given at session creation.
+            attempt.write({'state': 'cancelled', 'tabby_status': 'EXPIRED'})
             return {'cancelled': True}
         except TabbyError:
             try:
