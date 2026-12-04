@@ -20,6 +20,15 @@ Tabby Pay Later as a payment terminal in Odoo Point of Sale.
   on the customer display. It reads `GET /api/v2/payments/{id}` every 5 s. An AUTHORIZED payment is
   captured for the full amount (reference `<payment id>-pos`); the line is paid only when the full
   amount is captured.
+- Payment link by SMS (optional): before the Tabby line is sent, the cashier can enter the
+  customer's mobile in "Mobile for SMS link (optional)". Empty means the QR only. With a number,
+  the till shows the QR as usual and Tabby also texts the checkout link to the customer, who can pay
+  from either. The number must be a mobile of the till's country (UAE or KSA: 5 and 8 digits, with
+  or without the country code; Arabic and Persian digits are accepted); it is sent as
+  `payment.buyer.phone`, and any other number is refused. Once the QR is ready the till calls
+  `POST /api/v2/checkout/{id}/send_hpp_link` a single time (Tabby answers 429 to a second send for
+  the same session, and a resumed line never sends again). If the send fails, the cashier sees a
+  warning and the QR payment goes on. Refund lines have no mobile field.
 - Cancel (button, removing the line, timeout) calls `POST /api/v2/checkout/{id}/cancel`. A session
   the customer already finalized is read again, so a paid purchase is never dropped.
 - Refund: a POS return paid back with Tabby calls `POST /api/v2/payments/{id}/refunds` on the
