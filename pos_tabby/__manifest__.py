@@ -1,6 +1,6 @@
 {
     'name': "POS Tabby",
-    'version': '18.0.0.1.0',
+    'version': '18.0.0.1.1',
     'category': 'Sales/Point of Sale',
     'sequence': 6,
     'summary': "Accept Tabby Pay Later in Odoo Point of Sale",
